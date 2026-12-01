@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- viewport-fit=cover lets the app use the safe areas around the iPhone notch;
+         maximum-scale=1 stops iOS zooming in when a text box is tapped. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <title>CoDo</title>
+    <meta name="description" content="Shared tasks for your family and groups." />
+
+    <!-- Home-screen app: opens full screen with its own name and icon. -->
+    <link id="codo-manifest" rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#FAF9FD" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#211E32" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="CoDo" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link id="codo-touch-icon" rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/png" href="/favicon-dark.png" media="(prefers-color-scheme: dark)" />
+    <script>
+      // Phones save the home-screen icon once, when it is added, and can't
+      // switch it with the theme later. So offer the dark icon set while the
+      // phone is in dark mode, and keep it in step if the theme changes.
+      (function () {
+        var query = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+        if (!query) return;
+        function apply() {
+          var dark = query.matches;
+          document.getElementById('codo-touch-icon').href = dark
+            ? '/apple-touch-icon-dark.png'
+            : '/apple-touch-icon.png';
+          document.getElementById('codo-manifest').href = dark ? '/manifest-dark.json' : '/manifest.json';
+        }
+        apply();
+        if (query.addEventListener) query.addEventListener('change', apply);
+        else if (query.addListener) query.addListener(apply);
+      })();
+    </script>
+
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        overflow: hidden;
+        background-color: #faf9fd;
+        /* No grey flash when tapping, no pull-to-refresh bounce of the whole page. */
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background-color: #211e32;
+        }
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>You need to enable JavaScript to run CoDo.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

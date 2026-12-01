@@ -1,0 +1,98 @@
+{
+  "expo": {
+    "name": "CoDo",
+    "slug": "codo",
+    "scheme": "codo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.codo.shared",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "remote-notification"
+        ],
+        "NSPhotoLibraryUsageDescription": "CoDo uses your photos so you can set a profile picture or attach a photo when you complete a task."
+      },
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "app.codo.shared",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#7A62F0"
+      },
+      "permissions": [
+        "POST_NOTIFICATIONS"
+      ],
+      "versionCode": 1
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#FFB995"
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/logo.png",
+          "imageWidth": 128,
+          "resizeMode": "contain",
+          "backgroundColor": "#FAF9FD",
+          "dark": {
+            "image": "./assets/logo-dark.png",
+            "backgroundColor": "#211E32"
+          }
+        }
+      ],
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "CoDo uses the camera to scan group invite QR codes and to take a photo when you complete a task.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "CoDo uses your photos so you can attach a photo when you complete a task.",
+          "cameraPermission": "CoDo uses the camera to take a photo when you complete a task."
+        }
+      ]
+    ],
+    "extra": {
+      "firebase": {
+        "apiKey": "AIzaSyBqG1-WsGcNB1Lhw5oVpq2si0NMn4_YeJ0",
+        "authDomain": "codo-e3f29.firebaseapp.com",
+        "databaseURL": "https://codo-e3f29-default-rtdb.asia-southeast1.firebasedatabase.app",
+        "projectId": "codo-e3f29",
+        "storageBucket": "codo-e3f29.firebasestorage.app",
+        "messagingSenderId": "88301283775",
+        "appId": "1:88301283775:web:c507c463aa7aa18682d90a"
+      },
+      "cloudinary": {
+        "cloudName": "",
+        "uploadPreset": ""
+      },
+      "webUrl": "https://codo-e3f29.web.app"
+    },
+    "icon": "./assets/icon.png",
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "CoDo",
+      "shortName": "CoDo",
+      "favicon": "./public/favicon.png",
+      "themeColor": "#FAF9FD",
+      "backgroundColor": "#FAF9FD"
+    }
+  }
+}

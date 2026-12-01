@@ -1,0 +1,21 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.local
+*.log
+.DS_Store
+.expo/
+.expo-shared/
+*.tsbuildinfo
+uploads/
+
+# Firebase
+.firebase/
+# Service-account keys (used only for `eas credentials`) must never be committed
+*-firebase-adminsdk-*.json
+service-account*.json
+
+# Built web app (npm run build:web)
+firebase/site/

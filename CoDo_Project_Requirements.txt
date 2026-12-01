@@ -1,0 +1,752 @@
+PROJECT REQUIREMENTS DOCUMENT Shared Living & Group Task Management
+Application Suggested Application Name: CoDo – Shared Tasks &
+Group Management Platform: Android and iOS Technology: React Native +
+REST API + MySQL + tailwind CSS + Ant Design component library
+
+1.  PROJECT OVERVIEW
+
+1.1 Problem Statement People living together often share
+responsibilities such as grocery shopping, cleaning, paying bills,
+maintaining household supplies, and planning activities. These
+activities are commonly coordinated through messaging apps or informal
+discussions. This makes it difficult to identify who added an item, who
+is responsible for completing it, and which activities are pending or
+completed.
+
+1.2 Proposed Solution Develop an attractive and easy-to-use mobile
+application that allows users to create groups, invite members, create
+shared lists, assign responsibilities, track activity, and receive
+relevant notifications.
+
+Main objective: Make shared living and community responsibilities
+simple, organized, transparent, and manageable.
+
+1.3 Target Audience - Roommates and people sharing apartments. -
+Families and households. - Students and hostel residents. - Friends
+planning trips or activities. - Small communities and residential
+groups. - Small teams coordinating shared tasks.
+
+2.  PROJECT SCOPE
+
+The application must support: - User registration and authentication. -
+Multiple groups per user. - Email-based group invitations. - Shared
+lists and list items. - Assignment of items/tasks to group members. -
+Task status tracking. - Targeted push notifications. - Group activity
+history. - Dashboard with activity summaries and graphs. - Android and
+iOS deployment.
+
+3.  USER REGISTRATION AND AUTHENTICATION
+
+-   Register using name/ email address, and password.
+-   Login and logout.
+-   Forgot-password and password-reset flow through email.
+-   User profile with name and optional profile picture rather than use avatar with first letters of name and surname.
+-   Secure authentication using short-lived access tokens and
+    refresh-token handling.
+-   Persist the login session securely between app launches.
+-   Validate email addresses and prevent duplicate accounts.
+-   Allow users to update their profile details.
+
+4.  GROUP MANAGEMENT
+
+Users can create and participate in multiple groups.
+
+Example groups: - Grocery - Room Cleaning - Monthly Expenses - Weekend
+Activities - Apartment Maintenance
+
+Functional requirements: 
+GR-01: Create a group with a title and optional description. 
+GR-02: Select or upload a group image/icon. 
+GR-03: Invite people using their email addresses. 
+GR-04: Send an invitation with an accept/reject option. 
+GR-05: Display group members and their roles.
+GR-06: Support at least two roles: Group Admin and Member. 
+GR-07: Allow admins to edit group details and roles of other person. 
+GR-08: Allow admins to remove members.
+GR-09: Allow members to leave a group. 
+GR-10: Allow a user to join multiple groups. 
+GR-11: Display invitation status: Pending, Accepted, Rejected, or Expired in 24 hour. 
+GR-12: Prevent non-members from accessing private group information.
+
+5.  SHARED LIST AND ITEM MANAGEMENT
+
+Each group can have one or more lists, such as Grocery List, Cleaning
+Tasks, or Monthly Shopping.
+
+Functional requirements: 
+LI-01: Create a list with a title and optional description. 
+LI-02: Add an item with a name and optional notes. 
+LI-03: Record the user who created each item. 
+LI-04: Display the item creator’s name and creation date/time. 
+LI-05: Assign an item or task to one group member. 
+LI-06: Display the assigned member’s name and assignment details. 
+LI-07: Edit or delete items, subject to group permissions.
+LI-08: Mark items as Pending, In Progress, or Completed. 
+LI-09: Add an optional due date and priority. 
+LI-10: Add comments or updates to an item. 
+LI-11: Filter and sort items by status, assignee, creator, priority, or due date. 
+LI-12: Search items within a group. 
+LI-13: Keep a history of important changes.
+LI-14: User friendly UI flow with proper UX.
+LI-15: don't use inline css and css file till manage by tailwind css.
+LI-16: Proper error handling.
+LI-17: 100% standard responsive for mobiles and tab screens
+LI-18: As possible to manage dynamic role management and data flow
+LI-19: Show user status based on logged in, Active or Inactive
+
+Example workflow: 
+1. Alex opens the Grocery group. 
+2. Alex creates an item named “Oil”. 
+3. The application records “Added by Alex”. 
+4. Alex assigns the item to John. 
+5. The item displays “Assigned to John by Alex”. 
+6. John receives a notification. 
+7. John opens the item, views its details, and marks it completed.
+8. Group members can see the updated status and activity history.
+
+Item detail should clearly show: - Item name and description. - Added
+by. - Assigned to. - Created date/time. - Due date, if any. - Current
+status. - Comments and activity history.
+
+6.  TASK ASSIGNMENT AND RESPONSIBILITY TRACKING
+
+-   Assign a task to an individual/multiple group member.
+-   Allow reassignment when required.
+-   Show tasks assigned to the logged-in user.
+-   Show tasks created by the logged-in user.
+-   Show overdue, pending, in-progress, and completed tasks.
+-   Record who assigned or reassigned a task.
+-   Record status changes with user and timestamp.
+-   Provide an optional completion note or comment.
+
+7.  NOTIFICATION SYSTEM
+
+Notifications should be relevant and targeted. Do not notify every group
+member for every action.
+
+Functional requirements: 
+NT-01: When a user assigns an item to another member, notify only the assigned member. 
+NT-02: When an invitation is sent, notify the invited person. 
+NT-03: Notify the task assignee when the due date is approaching, if reminders are enabled. 
+NT-04: Notify the task creator when an assigned task is completed, if enabled. 
+NT-05: Notify relevant users when they are mentioned in a comment. 
+NT-06: Provide an in-app notification center. 
+NT-07: Allow users to configure notification preferences. 
+NT-08: Support push notifications on Android and iOS. 
+NT-09: Avoid duplicate notifications for the same event. 
+NT-10: Notification content must not expose private information unnecessarily on a locked screen.
+
+Example assignment notification: “Alex assigned ‘Oil’ to you in the Grocery group.”
+Suggested implementation: 
+- Firebase Cloud Messaging (FCM) for push notification delivery. 
+- Store device push tokens securely on the backend. 
+- Use APNs delivery through the iOS push-notification infrastructure. 
+- Send notifications from the backend after validating group membership and assignment permissions.
+
+8.  DASHBOARD AND ACTIVITY ANALYTICS
+
+The main dashboard should provide a quick overview of group and personal activity.
+
+Dashboard components: - Total groups. - Total tasks/items. - Pending
+tasks. - In-progress tasks. - Completed tasks. - Overdue tasks. - Tasks
+assigned to the current user. - Recent group activity. - Group-wise task
+completion graph. - Weekly or monthly activity graph.
+
+Suggested charts: - Doughnut chart: Pending vs In Progress vs
+Completed. - Bar chart: Tasks completed by day or week. - Group
+comparison: Activity across groups. - Personal activity: Tasks completed
+by the logged-in user.
+
+Analytics must be based on actual recorded application events. Do not
+treat adding an item as completing a task.
+
+9.  APPLICATION SCREENS AND NAVIGATION
+
+Suggested bottom navigation:
+
+TAB 1: Dashboard - Summary cards. - Activity graphs. - My pending
+tasks. - Recently completed tasks. - Recent activity.
+
+TAB 2: Groups - List of groups the user belongs to. - Create group
+action. - Group image, title, and member count. - Tap a group to open
+its details.
+
+TAB 3: My Tasks - Tasks assigned to the logged-in user. - Pending, In
+Progress, Completed, and Overdue filters. - Task details and status
+updates.
+
+TAB 4: Notifications - Assignment notifications. - Group invitations. -
+Task updates and reminders. - Mark notifications as read.
+
+TAB 5: Profile / Settings - User profile. - Notification preferences. -
+Account settings. - Help and support. - Logout.
+
+GROUP DETAIL SCREEN - Group title, image, and description. - Member
+list. - Lists within the group. - Add-list action. - Recent group
+activity. - Group settings for admins.
+
+ITEM DETAIL SCREEN - Item title and notes. - Added-by information. -
+Assigned-to information. - Status and due date. - Comments. - Activity
+history. - Edit, reassign, and complete actions based on permissions.
+
+10. SUGGESTED ADDITIONAL FEATURES
+
+Recommended features for future versions:
+
+10.1 Recurring Tasks Create daily, weekly, or monthly tasks such as
+cleaning or taking out waste.
+
+10.2 Shared Expense Tracking Record shared expenses, identify who paid,
+and calculate how much each member owes. This should be a separate
+feature from task assignment.
+
+10.3 Shopping Quantity and Purchase Details Add quantity, unit,
+estimated price, and purchased price to grocery items.
+
+10.4 Comments and Mentions Allow members to discuss a task and mention
+another member.
+
+10.5 Due Dates and Reminders Set deadlines and receive reminders before
+a task becomes overdue.
+
+10.6 Fair Work Distribution Show how many tasks are assigned to each
+member and how many each person has completed. Use this as an overview,
+not as a judgment of individual contribution.
+
+10.7 Group Activity Timeline Show events such as item added, task
+assigned, task completed, and member joined.
+
+10.8 Shared Notes Maintain group-level notes such as Wi-Fi details,
+household instructions, or shopping preferences. Sensitive information
+should not be stored as ordinary notes.
+
+10.9 Templates Provide ready-made group templates such as: - Shared
+Apartment. - Grocery Shopping. - Hostel Management. - Family
+Household. - Trip Planning.
+
+10.10 Data Export Allow users to export group tasks or expense summaries
+in CSV format.
+
+11.1 CO​DO BRAND IDENTITY AND VISUAL DESIGN SYSTEM
+
+11.1.1 Design Direction
+
+The application must follow a **Friendly Social UI with a Modern Pastel Design System**.
+
+The overall design should feel:
+- Modern, friendly, cheerful, and welcoming.
+- Clean, minimal, and visually attractive.
+- Social and collaborative rather than corporate.
+- Easy to navigate with a consistent user experience.
+- Premium-looking with soft pastel colors and smooth interactions.
+
+The design should take inspiration from modern social productivity applications, using rounded cards, soft backgrounds, subtle shadows, friendly illustrations, and clean typography.
+
+11.1.2 Brand Identity
+
+- Application Name: CoDo
+- Design Style: Friendly Social UI
+- Brand Personality: Friendly, Collaborative, Modern, Minimal.
+- Primary Brand Color: Soft Violet.
+- Supporting Colors: Lavender, Mint Green, Peach, Baby Blue, and Rose Pink.
+- Typography: Inter.
+- Default Theme: Light Theme.
+- Additional Theme: Dark Theme.
+
+11.1.3 Light Theme Color Palette
+
+| Color Token | HEX Code | Usage |
+|---|---|---|
+| Primary | #8B78F6 | Primary buttons and active navigation |
+| Primary Dark | #7057D9 | Pressed buttons and emphasis |
+| Primary Background | #F0ECFF | Selected backgrounds and highlights |
+| Secondary | #72CDB0 | Positive actions and accents |
+| Accent Peach | #FFB995 | Notifications and highlights |
+| Accent Blue | #A9D5FA | Group cards and illustrations |
+| Accent Pink | #F2B8D0 | Group cards and highlights |
+| Accent Yellow | #F5D77E | Attention and decorative elements |
+| App Background | #FAF9FD | Main application background |
+| Card Background | #FFFFFF | Cards and modal surfaces |
+| Secondary Surface | #F5F2FC | Secondary sections |
+| Border | #EEEAF5 | Borders and dividers |
+| Heading | #302B45 | Primary text and headings |
+| Body Text | #696579 | Regular content |
+| Muted Text | #A09BAC | Supporting information |
+
+11.1.4 Dark Theme Color Palette
+
+| Color Token | HEX Code | Usage |
+|---|---|---|
+| Primary | #A99AFF | Primary buttons and active navigation |
+| Primary Dark | #8B78F6 | Pressed buttons |
+| Primary Background | #39314F | Selected backgrounds |
+| Secondary | #83D9BD | Positive actions and accents |
+| Accent Peach | #FFC3A5 | Highlights |
+| Accent Blue | #A9D5FA | Group cards and illustrations |
+| Accent Pink | #F4BBD5 | Highlights |
+| Accent Yellow | #F5D98C | Attention indicators |
+| App Background | #211E32 | Main application background |
+| Card Background | #2D2941 | Cards and modal surfaces |
+| Secondary Surface | #373149 | Secondary sections |
+| Border | #443E59 | Borders and dividers |
+| Heading | #FFFFFF | Primary text and headings |
+| Body Text | #D0CADF | Regular content |
+| Muted Text | #A49DB7 | Supporting information |
+
+11.1.5 Group-Specific Color Identity
+
+Each group should have its own pastel color identity to improve visual recognition.
+
+| Group Category | Background Color | Icon/Text Color |
+|---|---|---|
+| Home & Family | #EAE4FF | #7057D9 |
+| Grocery | #DFF5E9 | #328C70 |
+| Monthly Expenses | #FFF0D8 | #A87828 |
+| Weekend Activities | #DDEEFF | #397CB6 |
+| Cleaning | #FCE2EB | #B85D83 |
+| Travel | #FFE4D8 | #BA7657 |
+
+Group colors should remain consistent throughout the application wherever the same group is displayed.
+
+11.1.6 Task Status Color System
+
+| Task Status | Background Color | Text Color |
+|---|---|---|
+| Pending | #FFF1D8 | #A87828 |
+| In Progress | #EAE4FF | #7057D9 |
+| Completed | #DDF5EA | #328C70 |
+| Overdue | #FFE3E3 | #C45C65 |
+| Cancelled | #EFEDF3 | #777284 |
+
+Task status indicators must be visually consistent across Dashboard, Groups, My Tasks, Task Details, and Notifications.
+
+11.1.7 UI Component Design Guidelines
+
+- Use rounded cards with approximately 18–20px corner radius.
+- Use rounded buttons with consistent spacing and padding.
+- Use subtle shadows rather than heavy borders.
+- Use pill-shaped filters, labels, and status indicators.
+- Use real profile pictures for group members wherever available.
+- Use friendly illustrations for empty states and onboarding screens.
+- Use group-specific pastel colors and recognizable icons.
+- Use consistent spacing, typography, and component dimensions.
+- Keep primary actions visually prominent using the brand's violet color.
+- Avoid excessive gradients, strong shadows, and unnecessary decorative elements.
+- Maintain readable text contrast and accessibility standards.
+
+11.1.8 Theme Management
+
+The application must support:
+
+1. Light Theme.
+2. Dark Theme.
+3. System Default Theme.
+
+Functional requirements:
+
+- Users can manually select their preferred theme.
+- System Default should automatically follow the device appearance setting.
+- Theme selection should persist between application sessions.
+- All screens and reusable components must support both themes.
+- Theme changes should apply consistently without requiring an application restart.
+- Pastel accent colors should remain visually consistent across both themes.
+
+11.1.9 Typography and Layout
+
+- Primary Font: Inter.
+- Screen Heading: 24px, SemiBold.
+- Section Heading: 18px, SemiBold.
+- Body Text: 14–16px.
+- Supporting Text: 12px.
+- Use consistent typography weights and line heights.
+- Maintain responsive spacing across mobile and tablet devices.
+
+11.1.10 Design Consistency and Implementation
+
+- Create a centralized theme configuration for light and dark modes.
+- Define reusable color tokens instead of hardcoding colors in individual components.
+- Use reusable UI components for buttons, cards, inputs, badges, and navigation.
+- Manage styling using NativeWind (Tailwind CSS for React Native).
+- Avoid inline styling and unnecessary standalone CSS files.
+- Ensure all reusable components follow the same design system.
+- Maintain consistent UI behavior across Android and iOS platforms.
+
+Final Design Direction:
+
+CoDo must use a Friendly Social UI with a pastel-first visual identity. Soft Violet should remain the primary brand color, supported by Lavender, Mint Green, Peach, Baby Blue, and Rose Pink. The Light Theme should use a soft cream background with white cards, while the Dark Theme should use deep plum backgrounds with muted dark surfaces and pastel accents.
+
+The final objective is to create a visually attractive, friendly, modern, and consistent shared-living application that users enjoy interacting with.
+
+12. TECHNICAL ARCHITECTURE
+
+Recommended architecture:
+
+React Native Mobile Application | | HTTPS REST API | Backend Application
+(Node.js + Express) + tailwind CSS + Ant Design component library
+ | +—- MySQL Database | +—- Push Notification Service
+| +—- Email Service
+
+Mobile application: - React Native with TypeScript. - React Navigation
+for navigation. - Axios or Fetch for REST API communication. - React
+Hook Form for forms. - A lightweight state-management solution such as
+Zustand or Redux Toolkit. - A chart library compatible with React
+Native. - Firebase Cloud Messaging integration for push notifications. -
+Secure storage for authentication tokens.
+
+Backend: - Node.js with Express.js. - REST API architecture. -
+TypeScript recommended. - JWT-based authentication with secure
+refresh-token handling. - Request validation and centralized error
+handling. - Role-based and group-membership authorization. - Background
+job processing for reminders and scheduled notifications, if required.
+
+Database: - MySQL. - Use relational tables with proper foreign keys and
+indexes. - Use migrations to manage schema changes. - Store timestamps
+consistently, preferably in UTC. - Never store passwords in plain text;
+use a secure password-hashing algorithm.
+
+13. DATABASE DESIGN - INITIAL TABLES
+
+Suggested tables:
+
+1.  users
+
+-   id
+-   name
+-   email
+-   password_hash
+-   profile_image
+-   created_at
+-   updated_at
+
+2.  groups
+
+-   id
+-   title
+-   description
+-   image
+-   created_by
+-   created_at
+-   updated_at
+
+3.  group_members
+
+-   id
+-   group_id
+-   user_id
+-   role
+-   joined_at
+
+4.  group_invitations
+
+-   id
+-   group_id
+-   invited_email
+-   invited_by
+-   invitation_token_hash
+-   status
+-   expires_at
+-   created_at
+
+5.  task_lists
+
+-   id
+-   group_id
+-   title
+-   description
+-   created_by
+-   created_at
+-   updated_at
+
+6.  tasks
+
+-   id
+-   list_id
+-   title
+-   description
+-   created_by
+-   assigned_to
+-   status
+-   priority
+-   due_date
+-   created_at
+-   updated_at
+-   completed_at
+
+7.  task_activity
+
+-   id
+-   task_id
+-   actor_user_id
+-   action_type
+-   old_value
+-   new_value
+-   created_at
+
+8.  task_comments
+
+-   id
+-   task_id
+-   user_id
+-   comment
+-   created_at
+
+9.  notifications
+
+-   id
+-   user_id
+-   group_id
+-   task_id
+-   notification_type
+-   message
+-   is_read
+-   created_at
+
+10. user_devices
+
+-   id
+-   user_id
+-   device_token
+-   platform
+-   updated_at
+
+11. user_notification_preferences
+
+-   id
+-   user_id
+-   notification_type
+-   is_enabled
+
+12. refresh_tokens or sessions
+
+-   id
+-   user_id
+-   token_hash
+-   expires_at
+-   revoked_at
+-   created_at
+
+13. expenses (future feature)
+
+-   id
+-   group_id
+-   paid_by
+-   amount
+-   description
+-   expense_date
+-   created_at
+
+14. expense_splits (future feature)
+
+-   id
+-   expense_id
+-   user_id
+-   share_amount
+-   settlement_status
+
+Database design should be reviewed before implementation. Add unique
+constraints, foreign keys, indexes, and deletion rules according to the
+final business logic. make sure minimum load should on DB, I want fast process quickly use.
+
+14. REST API REQUIREMENTS
+
+Suggested API groups:
+
+Authentication: - POST /api/auth/register - POST /api/auth/login - POST
+/api/auth/refresh - POST /api/auth/forgot-password - POST
+/api/auth/reset-password - POST /api/auth/logout
+
+Users: - GET /api/users/me - PUT /api/users/me - GET /api/users/search
+
+Groups: - POST /api/groups - GET /api/groups - GET
+/api/groups/:groupId - PUT /api/groups/:groupId - DELETE
+/api/groups/:groupId - GET /api/groups/:groupId/members - DELETE
+/api/groups/:groupId/members/:userId - POST /api/groups/:groupId/leave
+
+Invitations: - POST /api/groups/:groupId/invitations - GET
+/api/invitations - POST /api/invitations/:invitationId/accept - POST
+/api/invitations/:invitationId/reject
+
+Lists: - POST /api/groups/:groupId/lists - GET
+/api/groups/:groupId/lists - GET /api/lists/:listId - PUT
+/api/lists/:listId - DELETE /api/lists/:listId
+
+Tasks: - POST /api/lists/:listId/tasks - GET /api/lists/:listId/tasks -
+GET /api/tasks/:taskId - PUT /api/tasks/:taskId - PATCH
+/api/tasks/:taskId/assign - PATCH /api/tasks/:taskId/status - DELETE
+/api/tasks/:taskId - GET /api/users/me/tasks
+
+Activity and analytics: - GET /api/groups/:groupId/activity - GET
+/api/dashboard/summary - GET /api/groups/:groupId/analytics
+
+Notifications: - GET /api/notifications - PATCH
+/api/notifications/:notificationId/read - POST /api/devices/register -
+DELETE /api/devices/:deviceId - GET
+/api/users/me/notification-preferences - PUT
+/api/users/me/notification-preferences
+
+API requirements: - Use HTTPS in deployed environments. - Validate all
+request parameters and payloads. - Apply authentication and
+authorization to protected endpoints. - Ensure users can only access
+groups they belong to. - Use pagination for lists and activity feeds. -
+Return consistent response and error formats. - Add rate limiting to
+authentication and invitation endpoints. - Document APIs using Swagger.
+
+15. FREE OR LOW-COST TECHNOLOGY APPROACH
+
+Suggested starting stack: - React Native + TypeScript: Open-source
+mobile development framework. - Node.js + Express: Open-source backend
+framework. - MySQL Community Edition: Free, open-source relational
+database. - Axios or Fetch: REST API communication. - React Navigation:
+Mobile navigation. - Zustand: Lightweight state management. - Firebase
+Cloud Messaging: Push notification delivery, subject to current platform
+terms and quotas. - Self-hosted backend: Can reduce service subscription
+costs but requires hosting, backups, monitoring, and maintenance.
+
+Important cost clarification: The software stack can be built using free
+and open-source tools, but production operation is not guaranteed to be
+completely free. Hosting, domain names, email delivery, database
+hosting, backups, monitoring, and app-store developer accounts may have
+costs. Check current provider pricing and quotas before choosing a
+deployment provider.
+
+For local development, MySQL can run on a developer machine using Docker
+or a local installation. For production, use a managed or properly
+maintained MySQL server with backups and restricted network access.
+
+16. SECURITY AND PRIVACY REQUIREMENTS
+
+-   Use HTTPS for all production API communication.
+-   Hash passwords securely; never store plain-text passwords.
+-   Store tokens using platform-appropriate secure storage.
+-   Enforce group-level access controls on the backend.
+-   Validate group membership before reading or changing group data.
+-   Validate that an assignee belongs to the relevant group.
+-   Protect invitation tokens and set expiration times.
+-   Do not expose database credentials in the mobile application.
+-   Do not rely on client-side checks for permissions.
+-   Provide account deletion and appropriate data-deletion handling.
+-   Collect only the personal information required by the application.
+-   Define a privacy policy and terms of use before public release.
+-   Keep audit history for important task and membership actions.
+
+17. CODE QUALITY AND PERFORMANCE REQUIREMENTS
+
+-   Use React Native with TypeScript.
+-   Follow reusable component and modular folder structures.
+-   Separate UI components, screens, API services, hooks, and business
+    logic.
+-   Keep components small and maintainable.
+-   Avoid unnecessary dependencies and large packages.
+-   Use lazy loading or pagination for long lists.
+-   Optimize images and use appropriate image sizes.
+-   Avoid unnecessary re-renders.
+-   Use centralized API and error-handling utilities.
+-   Use environment variables for backend configuration.
+-   Never include secrets or database credentials in the app bundle.
+-   Add unit tests for important business logic and API tests for
+    backend endpoints.
+-   Configure linting and formatting.
+-   Use production builds and remove development-only tooling from
+    release bundles.
+-   Test on both Android and iOS devices.
+-   User friendly UI flow with proper UX.
+-   Don't use inline css and css file till manage by tailwind css.
+-   Proper error handling.
+-   100% standard responsive for mobiles and tab screens
+-   As possible to manage dynamic role management and data flow
+-   Show user status based on logged in, Active or Inactive
+
+Suggested mobile folder structure:
+
+src/ assets/ components/ navigation/ screens/ auth/ dashboard/ groups/
+tasks/ notifications/ profile/ services/ api/ auth/ notifications/
+hooks/ store/ types/ utils/ theme/
+
+Suggested backend folder structure:
+
+src/ config/ controllers/ routes/ services/ repositories/ middleware/
+validators/ models/ jobs/ utils/ types/
+
+18. APP STORE AND PLAY STORE REQUIREMENTS
+
+The application must be prepared for both Apple App Store and Google
+Play Store.
+
+Requirements: - Configure Android and iOS application identifiers. -
+Create app icons and launch screens. - Configure push notification
+capabilities and credentials. - Prepare screenshots for supported device
+sizes. - Prepare app name, short description, full description, and
+keywords. - Provide a privacy policy URL and support contact. - Complete
+the relevant privacy/data-safety declarations. - Request permissions
+only when needed and explain their purpose. - Test release builds on
+physical devices. - Configure signing certificates and secure release
+credentials. - Follow current Apple App Store Review Guidelines and
+Google Play policies. - Maintain a process for application updates and
+crash monitoring.
+
+Store listing content should include: - App name: CoDo – Shared
+Tasks. - Short summary: Organize shared tasks, shopping lists, and
+household responsibilities with your group. - Full description: Explain
+group creation, invitations, task assignment, activity tracking, and
+notifications. - Screenshots: Dashboard, group list, group details, task
+assignment, and activity analytics. - App icon and optional promotional
+graphics.
+
+19. TESTING REQUIREMENTS
+
+Functional testing: - Registration, login, logout, and password reset. -
+Create, edit, and delete groups. - Invite members and process
+invitations. - Create lists and add items. - Assign and reassign
+tasks. - Update task status. - Verify activity history. - Verify
+targeted notifications. - Verify dashboard analytics.
+
+Security testing: - Ensure non-members cannot access private groups. -
+Ensure members cannot perform admin-only actions. - Ensure users cannot
+assign tasks to people outside the group. - Test invalid and expired
+invitations. - Test token expiration and logout behavior.
+
+Platform testing: - Test on supported Android versions and devices. -
+Test on supported iOS versions and devices. - Test push notifications on
+both platforms. - Test different screen sizes. - Test slow or
+interrupted network connections. - Test app backgrounding and relaunch.
+
+20. ACCEPTANCE CRITERIA
+
+The initial release can be considered ready when: - A user can register
+and log in. - A user can create a group. - A group admin can invite
+another person by email. - An invited user can accept the invitation. -
+Group members can create lists and add items. - The application records
+who added each item. - A member can assign an item to another group
+member. - The item clearly displays who created it and who it is
+assigned to. - Only the relevant assignee receives the assignment
+notification. - The assignee can update the task status. - The activity
+history records important changes. - The dashboard displays accurate
+activity summaries and graphs. - Group and task access is protected by
+backend authorization. - The application works on Android and iOS
+release builds.
+
+21. SUGGESTED DEVELOPMENT PRIORITY
+
+Initial release: 1. Authentication and user profile. 2. Group creation
+and email invitations. 3. Shared lists and item creation. 4. Assignment
+and task status management. 5. Targeted push notifications. 6. Dashboard
+and basic activity analytics. 7. Testing, security review, and store
+preparation.
+
+Future enhancements: 1. Shared expense tracking and settlements. 2.
+Recurring tasks. 3. Comments and mentions. 4. Due-date reminders. 5.
+Shopping quantities and prices. 6. Group templates. 7. Data export. 8.
+Advanced activity and workload analytics.
+
+22. FINAL PRODUCT VISION
+
+CoDo should become a simple shared-responsibility platform for
+people who live, work, or plan activities together.
+
+The application should help users answer five questions: - What needs to
+be done? - Who added it? - Who is responsible for it? - What is its
+current status? - What has been completed?
+
+The product should prioritize a simple user experience, transparent
+responsibility tracking, reliable notifications, secure group access,
+reusable code, and maintainable architecture.
