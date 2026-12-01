@@ -10,6 +10,7 @@ import { Avatar } from './ui/Avatar';
 import { Sheet, SheetOption } from './ui/Sheet';
 import { PriorityBadge } from './ui/Badge';
 import { ErrorBanner } from './ui/States';
+import { WebDateInput } from './ui/WebDateInput';
 import { dueLabel } from '../utils/format';
 import { requiredText } from '../utils/validation';
 import type { Member, TaskPriority } from '../types/api';
@@ -342,13 +343,34 @@ export function TaskForm({
                   </Text>
                 </Pressable>
               ))}
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => setShowPicker(true)}
-                className="rounded-full border border-ink-200 bg-white px-3.5 py-2.5 active:opacity-70 dark:border-ink-700 dark:bg-ink-900"
-              >
-                <Text className="text-[13px] text-ink-600 dark:text-ink-300">Pick a date…</Text>
-              </Pressable>
+              {Platform.OS === 'web' ? (
+                // Browser: the phone's own date picker, via an invisible date field.
+                <View
+                  className={`relative rounded-full border px-3.5 py-2.5 ${
+                    dueDate && !quickPick
+                      ? 'border-brand-600 bg-brand-50 dark:bg-brand-500/15'
+                      : 'border-ink-200 bg-white dark:border-ink-700 dark:bg-ink-900'
+                  }`}
+                >
+                  <Text className="text-[13px] text-ink-600 dark:text-ink-300">Pick a date…</Text>
+                  <WebDateInput
+                    value={dueDate ? new Date(dueDate) : null}
+                    min={new Date()}
+                    onPick={(date) => {
+                      setDueDate(dueOn(date));
+                      setQuickPick(null);
+                    }}
+                  />
+                </View>
+              ) : (
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => setShowPicker(true)}
+                  className="rounded-full border border-ink-200 bg-white px-3.5 py-2.5 active:opacity-70 dark:border-ink-700 dark:bg-ink-900"
+                >
+                  <Text className="text-[13px] text-ink-600 dark:text-ink-300">Pick a date…</Text>
+                </Pressable>
+              )}
             </View>
 
             <View className="flex-row items-center justify-between rounded-xl border border-ink-200 bg-white px-3.5 py-3 dark:border-ink-700 dark:bg-ink-900">
@@ -372,7 +394,7 @@ export function TaskForm({
               ) : null}
             </View>
 
-            {showPicker ? (
+            {showPicker && Platform.OS !== 'web' ? (
               <DateTimePicker
                 value={dueDate ? new Date(dueDate) : new Date()}
                 mode="date"
